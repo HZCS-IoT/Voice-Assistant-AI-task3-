@@ -1,0 +1,243 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-magenta: var(--neon-magenta);
+  --color-neon-glow: var(--neon-glow);
+
+  --font-sans: var(--font-space-grotesk), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+  --font-display: var(--font-orbitron), sans-serif;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.75rem;
+
+  /* Core cyberpunk palette */
+  --background: oklch(0.13 0.025 255);
+  --foreground: oklch(0.95 0.01 220);
+
+  --card: oklch(0.17 0.03 255);
+  --card-foreground: oklch(0.95 0.01 220);
+  --popover: oklch(0.16 0.03 255);
+  --popover-foreground: oklch(0.95 0.01 220);
+
+  /* Neon cyan primary */
+  --primary: oklch(0.85 0.16 195);
+  --primary-foreground: oklch(0.14 0.03 255);
+
+  --secondary: oklch(0.22 0.035 255);
+  --secondary-foreground: oklch(0.95 0.01 220);
+
+  --muted: oklch(0.2 0.03 255);
+  --muted-foreground: oklch(0.65 0.03 230);
+
+  /* Neon magenta accent */
+  --accent: oklch(0.68 0.25 350);
+  --accent-foreground: oklch(0.98 0.01 350);
+
+  --destructive: oklch(0.62 0.24 15);
+
+  --border: oklch(0.32 0.05 240 / 40%);
+  --input: oklch(0.3 0.05 240 / 50%);
+  --ring: oklch(0.85 0.16 195);
+
+  --neon-cyan: oklch(0.85 0.16 195);
+  --neon-magenta: oklch(0.68 0.25 350);
+  --neon-glow: oklch(0.9 0.14 200);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'ss01', 'cv01';
+  }
+}
+
+/* ---------- Animations ---------- */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes slow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reverse-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.4;
+  }
+  43% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.6;
+  }
+  94% {
+    opacity: 1;
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes float-grid {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 -40px;
+  }
+}
+
+@keyframes glitch-shift {
+  0%,
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+  20% {
+    clip-path: inset(20% 0 60% 0);
+    transform: translate(-2px, 1px);
+  }
+  40% {
+    clip-path: inset(50% 0 20% 0);
+    transform: translate(2px, -1px);
+  }
+  60% {
+    clip-path: inset(10% 0 70% 0);
+    transform: translate(-1px, 0);
+  }
+}
+
+@keyframes text-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+.animate-slow-spin {
+  animation: slow-spin 18s linear infinite;
+}
+.animate-reverse-spin {
+  animation: reverse-spin 24s linear infinite;
+}
+.animate-flicker {
+  animation: flicker 4s linear infinite;
+}
+.animate-scan {
+  animation: scan 6s linear infinite;
+}
+.animate-text-fade-up {
+  animation: text-fade-up 0.4s ease-out both;
+}
+
+/* ---------- Utilities ---------- */
+.text-glow-cyan {
+  text-shadow: 0 0 8px oklch(0.85 0.16 195 / 60%), 0 0 24px oklch(0.85 0.16 195 / 30%);
+}
+.text-glow-magenta {
+  text-shadow: 0 0 8px oklch(0.68 0.25 350 / 60%), 0 0 24px oklch(0.68 0.25 350 / 30%);
+}
+
+.glass {
+  background: linear-gradient(
+    160deg,
+    oklch(0.2 0.03 255 / 60%),
+    oklch(0.15 0.03 255 / 40%)
+  );
+  backdrop-filter: blur(14px);
+  border: 1px solid oklch(0.5 0.08 220 / 25%);
+}
+
+.cyber-grid {
+  background-image: linear-gradient(
+      oklch(0.5 0.1 210 / 8%) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, oklch(0.5 0.1 210 / 8%) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: float-grid 3s linear infinite;
+}
+
+.scanline-overlay {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    oklch(0 0 0 / 12%) 3px,
+    transparent 4px
+  );
+}
