@@ -1,4 +1,4 @@
-# ORION — مساعد صوتي ذكي (Voice-to-Voice AI Assistant)
+# ORION — مساعد صوتي ذكي
 
 مساعد صوتي يتحدث معك بالعربية: تتكلم في الميكروفون، يفهم كلامك، يرد بذكاء اصطناعي، ويُسمعك الرد صوتياً — بدون كتابة.
 
@@ -249,6 +249,4 @@ Voice-to-Voice AI Assistant/
 
 ---
 
-## الترخيص
-
-مشروع تعليمي / تسليم أكاديمي — Smart Methods · [HZCS-IoT](https://github.com/HZCS-IoT)
+## Hashem did that 
