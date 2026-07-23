@@ -21,7 +21,11 @@
 
 ## فيديو العرض (Demo)
 
-في فيديو التسليم تم توضيح التشغيل الكامل للمشروع من **Visual Studio Code** على جهاز محلي:
+**ملف الفيديو:** [`AI_voice_small.mp4`](./AI_voice_small.mp4) (~1.7 MB)
+
+[▶ مشاهدة / تحميل فيديو العرض على GitHub](https://github.com/HZCS-IoT/Voice-Assistant-AI-task3-/blob/main/AI_voice_small.mp4)
+
+في الفيديو تم توضيح التشغيل الكامل للمشروع من **Visual Studio Code** على جهاز محلي:
 
 ### 1) تشغيل الخادم الخلفي (Backend)
 
@@ -238,7 +242,7 @@ Voice-to-Voice AI Assistant/
 ## ملاحظات التسليم
 
 - **لا ترفع:** `.env`، `node_modules/`، `.next/`، `backend/audio_output/`، أو ملفات صوت/فيديو مؤقتة.
-- **ارفع:** كل ملفات المصدر (`app/`، `components/`، `backend/`، `lib/`، `public/`)، `.env.example`، `.gitignore`، وملفات الإعداد.
+- **ارفع:** كل ملفات المصدر، `.env.example`، `.gitignore`، وملفات الإعداد، **وفيديو العرض** `AI_voice_small.mp4`.
 - المُقيّم يحتاج إضافة مفتاح Cohere الخاص به في `.env` قبل التشغيل.
 
 ---
@@ -246,6 +250,7 @@ Voice-to-Voice AI Assistant/
 ## الروابط
 
 - **GitHub:** https://github.com/HZCS-IoT/Voice-Assistant-AI-task3-
+- **فيديو العرض:** [`AI_voice_small.mp4`](./AI_voice_small.mp4)
 
 ---
 
